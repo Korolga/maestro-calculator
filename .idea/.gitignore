@@ -1,0 +1,9 @@
+# OS / tools
+.DS_Store
+.idea/
+.gradle/
+local.properties
+
+# Maestro artifacts
+.maestro/.cache/
+report/

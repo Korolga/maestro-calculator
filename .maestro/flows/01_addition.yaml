@@ -1,0 +1,28 @@
+appId: com.sec.android.app.popupcalculator
+name: "Addition: 2 + 3 = 5"
+
+---
+# 0) Ensure app is open & clean
+- runFlow: ../helpers/open_and_ready.yaml
+
+# 1) Tap digits and operators.
+# Большинство калькуляторов позволяют тапать по видимому тексту кнопки.
+- tapOn: "2"
+- tapOn:
+      # На некоторых калькуляторах оператор может быть "＋" (full-width) или иметь content-desc "plus".
+      # Maestro сначала попробует точный текст; если упадёт — замени на строку, которая видна на твоём калькуляторе.
+      text: "+"
+- tapOn: "3"
+
+# 2) Equals
+- tapOn:
+      text: "="
+
+# 3) Assert result contains "5"
+# Обычно итог отображается в области результата, и "5" видно на экране.
+- assertVisible:
+      text: "5"
+
+# 4) Скрин для отчёта
+- takeScreenshot: "addition_2_plus_3_equals_5"
+

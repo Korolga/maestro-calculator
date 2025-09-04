@@ -1,0 +1,33 @@
+appId: com.sec.android.app.popupcalculator
+name: "Multiplication: 7 × 8 = 56"
+
+---
+- runFlow: ../helpers/open_and_ready.yaml
+
+- tapOn: "7"
+
+# Оператор умножения: бывает "×", "*", "x". Попробуем по очереди, подменишь на свой, если нужно.
+- runFlow:
+      when:
+          visible: "×"
+      commands:
+          - tapOn: "×"
+- runFlow:
+      when:
+          visible: "*"
+      commands:
+          - tapOn: "*"
+- runFlow:
+      when:
+          visible: "x"
+      commands:
+          - tapOn: "x"
+
+- tapOn: "8"
+- tapOn: "="
+
+- assertVisible:
+      text: "56"
+
+- takeScreenshot: "multiplication_7_times_8_equals_56"
+

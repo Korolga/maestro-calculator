@@ -1,0 +1,51 @@
+appId: com.sec.android.app.popupcalculator
+name: "Open calculator and clear state"
+
+---
+# 1) Запуск
+- launchApp
+- waitForAnimationToEnd
+
+# 2) Закрыть возможные подсказки (если появятся)
+- runFlow:
+    when:
+      visible: "Got it"
+    commands:
+      - tapOn: "Got it"
+      - waitForAnimationToEnd
+
+# 3) Очистить экран — пробуем распространённые варианты (что найдётся — то и нажмётся)
+- runFlow:
+    when:
+      visible: "CLR"
+    commands:
+      - tapOn: "CLR"
+      - waitForAnimationToEnd
+
+- runFlow:
+    when:
+      visible: "Clear"
+    commands:
+      - tapOn: "Clear"
+      - waitForAnimationToEnd
+
+- runFlow:
+    when:
+      visible: "AC"
+    commands:
+      - tapOn: "AC"
+      - waitForAnimationToEnd
+
+- runFlow:
+    when:
+      visible: "C"
+    commands:
+      - tapOn: "C"
+      - waitForAnimationToEnd
+
+- runFlow:
+    when:
+      visible: "DEL"
+    commands:
+      - tapOn: "DEL"
+      - waitForAnimationToEnd

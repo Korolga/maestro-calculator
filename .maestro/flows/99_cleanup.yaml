@@ -1,0 +1,5 @@
+appId: com.google.android.calculator
+name: Cleanup
+
+---
+- stopApp
